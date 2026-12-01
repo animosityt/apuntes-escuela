@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apuntes y grupos de estudio</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="msg" hidden role="status"></div>
+
+<section id="auth" hidden>
+  <div class="auth-box">
+    <h1>Apuntes y grupos de estudio</h1>
+    <p>Compartí resúmenes y organizá tus repasos antes de las mesas de examen.</p>
+    <div class="tabs"><button class="on" data-auth="login">Ingresar</button><button data-auth="registro">Crear cuenta</button></div>
+    <form id="f-login" novalidate>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Contraseña<input name="password" type="password" required></label>
+      <button class="primary">Ingresar</button>
+    </form>
+    <form id="f-registro" hidden novalidate>
+      <div class="two">
+        <label>Nombre<input name="nombre" required></label>
+        <label>Apellido<input name="apellido" required></label>
+      </div>
+      <label>Curso<input name="curso" placeholder="Ej: 5° 2da" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Contraseña (mínimo 6)<input name="password" type="password" minlength="6" required></label>
+      <button class="primary">Crear cuenta</button>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <strong>Apuntes</strong>
+    <nav id="nav">
+      <button data-v="apuntes">Apuntes</button>
+      <button data-v="grupos">Grupos de estudio</button>
+      <button data-v="ranking">Ranking</button>
+      <button data-v="perfil">Mi perfil</button>
+      <button data-v="admin" id="nav-admin" hidden>Reportes</button>
+    </nav>
+    <span id="quien"></span><button id="salir" class="link">Salir</button>
+  </header>
+
+  <main>
+    <section id="v-apuntes">
+      <h2>Apuntes</h2>
+      <details>
+        <summary>Subir un apunte</summary>
+        <form id="f-apunte" novalidate>
+          <label>Título<input name="titulo" maxlength="120" required></label>
+          <label>Descripción breve<textarea name="descripcion" maxlength="300" rows="2" required></textarea></label>
+          <div class="two">
+            <label>Materia<select name="materia_id" class="sel-materia" required></select></label>
+            <label>Año<select name="anio" required><option value="">Elegí</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+          </div>
+          <label>Archivo (PDF, JPG o PNG)<input name="archivo" type="file" accept=".pdf,.jpg,.jpeg,.png"></label>
+          <label>o enlace de descarga<input name="enlace" type="url" placeholder="https://..."></label>
+          <button class="primary">Publicar apunte</button>
+        </form>
+      </details>
+      <div class="filtros">
+        <input id="buscar" type="search" placeholder="Buscar por título...">
+        <select id="filtro-materia" class="sel-materia"><option value="">Todas las materias</option></select>
+      </div>
+      <div id="lista-apuntes" class="grid"></div>
+    </section>
+
+    <section id="v-grupos" hidden>
+      <h2>Grupos de estudio</h2>
+      <details>
+        <summary>Armar un grupo</summary>
+        <form id="f-grupo" novalidate>
+          <div class="two">
+            <label>Materia<select name="materia_id" class="sel-materia" required></select></label>
+            <label>Tema a repasar<input name="tema" maxlength="120" required></label>
+          </div>
+          <div class="two">
+            <label>Fecha<input name="fecha" type="date" required></label>
+            <label>Hora<input name="hora" type="time" required></label>
+          </div>
+          <div class="two">
+            <label>Lugar<input name="lugar" maxlength="80" placeholder="Biblioteca, Aula 12, Laboratorio" required></label>
+            <label>Cupo máximo (mín. 2)<input name="cupo" type="number" min="2" max="50" value="4" required></label>
+          </div>
+          <button class="primary">Crear grupo</button>
+        </form>
+      </details>
+      <div id="lista-grupos" class="grid"></div>
+    </section>
+
+    <section id="v-ranking" hidden>
+      <h2>Top 5 de colaboradores</h2>
+      <p class="nota">Puntos = apuntes subidos + votos "Me sirvió" recibidos.</p>
+      <ol id="lista-ranking"></ol>
+    </section>
+
+    <section id="v-perfil" hidden>
+      <h2>Mi perfil</h2>
+      <div id="datos-perfil"></div>
+      <h3>Mis apuntes</h3><ul id="mis-apuntes"></ul>
+      <h3>Mis grupos</h3><ul id="mis-grupos"></ul>
+    </section>
+
+    <section id="v-admin" hidden>
+      <h2>Apuntes reportados</h2>
+      <div id="lista-reportes"></div>
+    </section>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>

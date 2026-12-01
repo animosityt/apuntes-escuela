@@ -1,0 +1,6 @@
+1. Copiar esta carpeta a C:\xampp\htdocs\apuntes-escuela
+2. Prender Apache y MySQL en XAMPP.
+3. phpMyAdmin > Importar > database/apuntes_escuela.sql (crea la base apuntes_escuela).
+4. Abrir http://localhost/apuntes-escuela/
+5. Administrador: registrarse con el email admin@escuela.local (se cambia en api.php, ADMIN_EMAIL).
+Conexión a MySQL: usuario root sin contraseña (se cambia al inicio de api.php).
